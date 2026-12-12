@@ -5,6 +5,15 @@ wishlist app) and `Oefeningen\` (songs + verlanglijst practice pages).
 All handlers now use prepared statements with `$_POST ?? ''` defaults and
 escaped output.
 
+## What the assignment was
+
+Level-2 database/PHP coursework: build small CRUD web apps over MySQL.
+`Final\` is the finished verjaardagen (birthdays) application;
+`Oefeningen\` holds the songs/verlanglijst practice versions
+(insert/edit/remove flows against the dumps in `Final\verlanglijst.sql`
+and `Oefeningen\verjaardagen.sql`). Form handling, sessions and
+redirects are part of the exercises.
+
 ## Stack after modernization
 
 - PHP 8.2 (installed at `D:\PHP\8.2.11`) with mysqli
