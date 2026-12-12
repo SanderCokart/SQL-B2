@@ -16,7 +16,7 @@ redirects are part of the exercises.
 
 ## Stack after modernization
 
-- PHP 8.2 (installed at `D:\PHP\8.2.11`) with mysqli
+- PHP 8.2 with mysqli
 - MySQL 8.0 via `docker-compose.yml` (project `B2`, service `mysql`,
   `127.0.0.1:3306`, root/rootpassword, database `db_level2_opdr1`;
   tables `verlanglijst` (4 rows), `verjaardagen` (6 rows) imported from the
