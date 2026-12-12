@@ -1,0 +1,28 @@
+name: B2
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: db_level2_opdr1
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./Final/verlanglijst.sql:/docker-entrypoint-initdb.d/01-verlanglijst.sql:ro
+      - ./Oefeningen/verjaardagen.sql:/docker-entrypoint-initdb.d/02-verjaardagen.sql:ro
+      - ./Oefeningen/songs.sql:/docker-entrypoint-initdb.d/03-songs.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  mysql-data:

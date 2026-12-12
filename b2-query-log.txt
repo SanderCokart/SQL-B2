@@ -1,0 +1,33 @@
+runner=7.7.1
+=== SHOW TABLES (db_level2_opdr1) ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+Tables_in_db_level2_opdr1
+songs
+verjaardagen
+verlanglijst
+=== SELECT * FROM verjaardagen ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+ID	firstName	lastName	birthDay
+1	Sander	Cokart	1998-04-25
+6	Hubs	Bunny	2018-04-25
+8	Souraya	Hilm	1998-05-02
+9	Heba	Abaas	1996-03-02
+11	Our	Hubs	2017-09-27
+12	Falco	van der Ver	1998-09-12
+=== SELECT ID, Product, Price FROM verlanglijst ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+ID	Product	Price
+1	Creative Sound Blasterx Katana Channel Gaming Speaker Black	131
+2	Lenovo Yoga 730 33.78 cm (13.3 Inch Full HD IPS Matte) Slim Convertible Notebook (Intel Core i7-8565U, 8GB RAM, 256GB SSD, Intel UHD Graphics 620, Windows 10 Home) Grey	1078
+3	Intel Core i7 9700K Processor 3.6GHz Box 12MB Smart Cache BX80684I79700K	456
+4	AMD 2700X 3.7 Ghz, Maximum Turbo Core Clock Speed: 4.35 Ghz.	319
+=== SELECT * FROM songs ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+=== Row counts per table ===
+mysql: [Warning] Using a password on the command line interface can be insecure.
+verlanglijst_count
+4
+verjaardagen_count
+6
+songs_count
+0

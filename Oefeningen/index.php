@@ -58,18 +58,18 @@
                       while($row = mysqli_fetch_assoc($sqldata)){
 
                           echo "<tr><td>";
-                          echo $row['ID']."<br>";
+                          echo (int)$row['ID']."<br>";
                           echo "</td><td>";
-                          echo $row['Title'];
+                          echo htmlspecialchars((string)$row['Title'], ENT_QUOTES, "UTF-8");
                           echo "</td><td>";
-                          echo $row['Artist'];
+                          echo htmlspecialchars((string)$row['Artist'], ENT_QUOTES, "UTF-8");
                           echo "</td></tr>";
                       }
 
                       echo "</table><br><br>";
         ?>
 
-        <h1><a href="verlanglijst.php">verlanglijst</h1>
+        <h1><a href="verlanglijst.php">verlanglijst</a></h1>
 
     </body>
 </html>

@@ -34,13 +34,13 @@ include_once "includes/functions.php";
 
           while ($row = mysqli_fetch_assoc($sqldata)) {
               echo "<tr><td>";
-              echo $row['ID']."<br>";
+              echo (int)$row['ID'];
               echo "</td><td>";
-              echo $row['firstName'];
+              echo htmlspecialchars((string)$row['firstName'], ENT_QUOTES, "UTF-8");
               echo "</td><td>";
-              echo $row['lastName'];
+              echo htmlspecialchars((string)$row['lastName'], ENT_QUOTES, "UTF-8");
               echo "</td><td>";
-              echo $row['birthDay'];
+              echo htmlspecialchars((string)$row['birthDay'], ENT_QUOTES, "UTF-8");
 
               //using functions inside functions.inc.php to calculate time and age
               $age = getAge($row['birthDay']);

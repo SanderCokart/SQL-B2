@@ -1,12 +1,14 @@
 <?php
 include_once 'db.inc.php';
 
-$id = $_POST['ID'];
+$id = $_POST['ID'] ?? '';
 
-if (isset($id)) {
-    $sql = "DELETE FROM `verjaardagen` WHERE ID = '$id';";
-    mysqli_query($conn, $sql);
+if (isset($_POST['ID'])) {
+    $stmt = mysqli_prepare($conn, "DELETE FROM `verjaardagen` WHERE ID = ?;");
+    mysqli_stmt_bind_param($stmt, "i", $id);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
 }
 
-header("Location: ../index.php?submit=succes");
 $conn->close();
+header("Location: ../index.php?submit=succes");

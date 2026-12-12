@@ -28,14 +28,14 @@ echo "<div id =\"container\">";
 while($row = mysqli_fetch_assoc($sqldata2)){
 
     echo "<div class =\"blok\">";
-    echo "<a href=".$row['Source']."><h1 class=\"productName\"> $row[Product] </h1></a>";
+    echo "<a href=\"".htmlspecialchars((string)$row['Source'], ENT_QUOTES, "UTF-8")."\"><h1 class=\"productName\"> ".htmlspecialchars((string)$row['Product'], ENT_QUOTES, "UTF-8")." </h1></a>";
     echo "<div class=\"bloktekst\">";
-    echo "<p> $row[Description] </p>";
+    echo "<p> ".htmlspecialchars((string)$row['Description'], ENT_QUOTES, "UTF-8")." </p>";
     echo "</div>";
     echo "<div class=\"blokimage\">";
-    echo "<a href = ".$row['Source']."><img src=".$row['image']." alt=\"IMAGE\"></a>";
+    echo "<a href = \"".htmlspecialchars((string)$row['Source'], ENT_QUOTES, "UTF-8")."\"><img src=\"".htmlspecialchars((string)$row['image'], ENT_QUOTES, "UTF-8")."\" alt=\"IMAGE\"></a>";
     echo "<div class = \"price\">";
-    echo "<p class = \"h2price\">€".$row['Price'].",-</p>";
+    echo "<p class = \"h2price\">€".htmlspecialchars((string)$row['Price'], ENT_QUOTES, "UTF-8").",-</p>";
     echo "</div>";
     echo "</div>";
     echo "</div>";
